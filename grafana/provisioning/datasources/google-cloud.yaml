@@ -1,0 +1,20 @@
+# Grafana provisioning starter for the GCP metrics data source.
+# Edit defaultProject and the key path, then copy into Grafana's provisioning dir
+# (e.g. /opt/homebrew/etc/grafana/provisioning/datasources/) and restart Grafana.
+apiVersion: 1
+datasources:
+  - name: Google Cloud Monitoring
+    type: stackdriver
+    access: proxy
+    jsonData:
+      authenticationType: jwt
+      defaultProject: REPLACE_WITH_PROJECT_ID
+      # Provide the service-account key fields below (from grafana-sa-key.json),
+      # OR remove secureJsonData and upload the JWT file via the Grafana UI instead.
+    # secureJsonData:
+    #   clientEmail: grafana-obs@REPLACE_WITH_PROJECT_ID.iam.gserviceaccount.com
+    #   tokenUri: https://oauth2.googleapis.com/token
+    #   privateKey: |
+    #     -----BEGIN PRIVATE KEY-----
+    #     ...paste from grafana-sa-key.json (escape newlines as needed)...
+    #     -----END PRIVATE KEY-----

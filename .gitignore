@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Collector binary (95MB — re-download via scripts/setup.sh)
+bin/
+
+# Runtime artifacts
+logs/
+logs_setup.txt
+.pids
+
+# Local config & secrets — never commit
+.env
+grafana/grafana-sa-key.json
+
+# Internal working notes (not for the public repo)
+session_notes.md

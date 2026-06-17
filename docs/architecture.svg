@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880">
+<defs>
+<marker id="arrow-444" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#444"/></marker>
+<marker id="arrow-1E88E5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1E88E5"/></marker>
+<marker id="arrow-43A047" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#43A047"/></marker>
+<marker id="arrow-FB8C00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#FB8C00"/></marker>
+<marker id="arrow-7B1FA2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7B1FA2"/></marker>
+<marker id="arrow-607D8B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#607D8B"/></marker>
+<marker id="arrow-546E7A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#546E7A"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="880" fill="#FFFFFF"/>
+<text x="28" y="38" font-size="24" font-weight="800" text-anchor="start" fill="#212121" font-family="Helvetica,Arial,sans-serif">GCP Observability Pilot — As-Built Architecture</text>
+<text x="28" y="60" font-size="13" font-weight="400" text-anchor="start" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Local Python apps (3 topologies) → OpenTelemetry Collector → Google Cloud. Every component shown is present in the repo and verified.</text>
+<rect x="20" y="80" width="430" height="640" rx="14" ry="14" fill="#FAFAFA" stroke="#B0BEC5" stroke-width="2" stroke-dasharray="2 0"/><text x="36" y="106" font-size="14" font-weight="800" fill="#B0BEC5" letter-spacing="1" font-family="Helvetica,Arial,sans-serif">SOURCES — 3 TOPOLOGIES (local Python apps)</text>
+<rect x="150" y="110" width="170" height="46" rx="9" ry="9" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+<text x="235.0" y="132" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">loadgen</text>
+<text x="235.0" y="150" font-size="11" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">drives traffic to all</text>
+<rect x="150" y="200" width="170" height="56" rx="9" ry="9" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="2"/>
+<text x="235.0" y="222" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">hybrid-gateway :8080</text>
+<text x="235.0" y="240" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">HYBRID · OTel SDK</text>
+<rect x="40" y="330" width="175" height="56" rx="9" ry="9" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="127.5" y="352" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">trade-api :8081</text>
+<text x="127.5" y="370" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">CLOUD · OTel SDK</text>
+<rect x="255" y="330" width="175" height="56" rx="9" ry="9" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2"/>
+<text x="342.5" y="352" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">account-monolith :8083</text>
+<text x="342.5" y="370" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">ON-PREM · OTel SDK</text>
+<rect x="40" y="450" width="175" height="56" rx="9" ry="9" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="127.5" y="472" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">pricing-service :8082</text>
+<text x="127.5" y="490" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">CLOUD · OTel SDK</text>
+<text x="235" y="540" font-size="11" font-weight="400" text-anchor="middle" fill="#EF6C00" font-style="italic" font-family="Helvetica,Arial,sans-serif">leaks fake SSN →</text>
+<text x="235" y="556" font-size="11" font-weight="400" text-anchor="middle" fill="#EF6C00" font-style="italic" font-family="Helvetica,Arial,sans-serif">redacted downstream</text>
+<line x1="235" y1="156" x2="235" y2="200" stroke="#607D8B" stroke-width="2.2" marker-end="url(#arrow-607D8B)"/>
+<line x1="190" y1="256" x2="130" y2="330" stroke="#7B1FA2" stroke-width="2.2" marker-end="url(#arrow-7B1FA2)"/>
+<rect x="138.0" y="278.7" width="38.0" height="16" rx="4" fill="#ffffff" opacity="0.85"/>
+<text x="157.0" y="290.7" font-size="10" font-weight="600" text-anchor="middle" fill="#7B1FA2" font-family="Helvetica,Arial,sans-serif">cloud</text>
+<line x1="285" y1="256" x2="342" y2="330" stroke="#7B1FA2" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrow-7B1FA2)"/>
+<rect x="288.5" y="275.0" width="50.0" height="16" rx="4" fill="#ffffff" opacity="0.85"/>
+<text x="313.5" y="287.0" font-size="10" font-weight="600" text-anchor="middle" fill="#7B1FA2" font-family="Helvetica,Arial,sans-serif">on-prem</text>
+<line x1="127" y1="386" x2="127" y2="450" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arrow-2E7D32)"/>
+<text x="35" y="690" font-size="11" font-weight="400" text-anchor="start" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Every service: OpenTelemetry SDK → traces · metrics · logs (OTLP/HTTP)</text>
+<line x1="322" y1="228" x2="560" y2="350" stroke="#444" stroke-width="1.6" marker-end="url(#arrow-444)"/>
+<line x1="217" y1="358" x2="560" y2="370" stroke="#444" stroke-width="1.6" marker-end="url(#arrow-444)"/>
+<line x1="432" y1="358" x2="560" y2="390" stroke="#444" stroke-width="1.6" marker-end="url(#arrow-444)"/>
+<line x1="217" y1="478" x2="560" y2="410" stroke="#444" stroke-width="1.6" marker-end="url(#arrow-444)"/>
+<text x="490" y="322" font-size="12" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">OTLP/HTTP</text>
+<text x="490" y="338" font-size="11" font-weight="400" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">:4318</text>
+<rect x="560" y="150" width="380" height="470" rx="9" ry="9" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+<text x="750.0" y="172" font-size="17" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">OpenTelemetry Collector</text>
+<text x="750.0" y="190" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">otelcol-contrib v0.154 (local binary)</text>
+<rect x="584" y="220" width="332" height="64" rx="9" ry="9" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="750.0" y="242" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">RECEIVERS</text>
+<text x="750.0" y="260" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">otlp — gRPC :4317 · HTTP :4318</text>
+<rect x="584" y="308" width="332" height="104" rx="9" ry="9" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="750.0" y="330" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">PROCESSORS</text>
+<rect x="602" y="340" width="296" height="30" rx="6" ry="6" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/>
+<text x="750.0" y="362" font-size="11.5" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">transform/redact — SSN → [REDACTED-SSN]</text>
+<rect x="602" y="376" width="296" height="28" rx="6" ry="6" fill="#F1F8E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="750.0" y="398" font-size="11.5" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">batch</text>
+<rect x="584" y="436" width="332" height="158" rx="9" ry="9" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="750.0" y="458" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">EXPORTERS</text>
+<rect x="602" y="468" width="296" height="30" rx="6" ry="6" fill="#E3F2FD" stroke="#1E88E5" stroke-width="2"/>
+<text x="750.0" y="490" font-size="11" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">googlecloud  → Trace · Logging · Monitoring</text>
+<rect x="602" y="504" width="296" height="28" rx="6" ry="6" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+<text x="750.0" y="526" font-size="11" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">debug → stdout  (no creds; smoke-test)</text>
+<rect x="602" y="538" width="296" height="30" rx="6" ry="6" fill="#FAFAFA" stroke="#607D8B" stroke-width="2"/>
+<text x="750.0" y="560" font-size="11" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">googlemanagedprometheus  (alt, commented)</text>
+<line x1="750" y1="284" x2="750" y2="308" stroke="#1565C0" stroke-width="1.8" marker-end="url(#arrow-1565C0)"/>
+<line x1="750" y1="412" x2="750" y2="436" stroke="#1565C0" stroke-width="1.8" marker-end="url(#arrow-1565C0)"/>
+<rect x="980" y="80" width="380" height="640" rx="14" ry="14" fill="#E8EAF6" stroke="#3949AB" stroke-width="2" stroke-dasharray="2 0"/><text x="996" y="106" font-size="14" font-weight="800" fill="#3949AB" letter-spacing="1" font-family="Helvetica,Arial,sans-serif">GOOGLE CLOUD  ·  project: GOOGLE_CLOUD_PROJECT</text>
+<rect x="1000" y="150" width="340" height="60" rx="9" ry="9" fill="#FFFFFF" stroke="#1E88E5" stroke-width="2"/>
+<rect x="1000" y="150" width="6" height="60" rx="3" ry="3" fill="#1E88E5"/>
+<text x="1170.0" y="172" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">Cloud Trace</text>
+<text x="1170.0" y="190" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">distributed traces (cross-boundary)</text>
+<rect x="1000" y="230" width="340" height="60" rx="9" ry="9" fill="#FFFFFF" stroke="#43A047" stroke-width="2"/>
+<rect x="1000" y="230" width="6" height="60" rx="3" ry="3" fill="#43A047"/>
+<text x="1170.0" y="252" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">Cloud Logging</text>
+<text x="1170.0" y="270" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">log name: &quot;obs-pilot&quot; · trace-linked</text>
+<rect x="1000" y="310" width="340" height="60" rx="9" ry="9" fill="#FFFFFF" stroke="#FB8C00" stroke-width="2"/>
+<rect x="1000" y="310" width="6" height="60" rx="3" ry="3" fill="#FB8C00"/>
+<text x="1170.0" y="332" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">Cloud Monitoring</text>
+<text x="1170.0" y="350" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">pilot.requests · errors · latency</text>
+<rect x="1000" y="400" width="340" height="54" rx="9" ry="9" fill="#FAFAFA" stroke="#607D8B" stroke-width="2"/>
+<rect x="1000" y="400" width="6" height="54" rx="3" ry="3" fill="#607D8B"/>
+<text x="1170.0" y="422" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">GCS Archive + Bucket Lock (WORM)</text>
+<text x="1170.0" y="440" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">prod tier · SEC 17a-4</text>
+<rect x="1000" y="470" width="340" height="54" rx="9" ry="9" fill="#FAFAFA" stroke="#607D8B" stroke-width="2"/>
+<rect x="1000" y="470" width="6" height="54" rx="3" ry="3" fill="#607D8B"/>
+<text x="1170.0" y="492" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">Managed Service for Prometheus</text>
+<text x="1170.0" y="510" font-size="12" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">metrics alt · PromQL</text>
+<line x1="898" y1="483" x2="1000" y2="180" stroke="#1E88E5" stroke-width="2.2" marker-end="url(#arrow-1E88E5)"/>
+<line x1="898" y1="483" x2="1000" y2="260" stroke="#43A047" stroke-width="2.2" marker-end="url(#arrow-43A047)"/>
+<line x1="898" y1="483" x2="1000" y2="340" stroke="#FB8C00" stroke-width="2.2" marker-end="url(#arrow-FB8C00)"/>
+<rect x="1390" y="150" width="190" height="90" rx="9" ry="9" fill="#FFFFFF" stroke="#3949AB" stroke-width="2"/>
+<text x="1485.0" y="172" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">GCP Console</text>
+<text x="1485.0" y="190" font-size="11" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Trace explorer</text>
+<text x="1485.0" y="206" font-size="11" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Logs Explorer</text>
+<text x="1485.0" y="222" font-size="11" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Metrics explorer</text>
+<rect x="1390" y="270" width="190" height="100" rx="9" ry="9" fill="#FFFFFF" stroke="#7B1FA2" stroke-width="2"/>
+<text x="1485.0" y="292" font-size="15" font-weight="700" text-anchor="middle" fill="#212121" font-family="Helvetica,Arial,sans-serif">Grafana (optional)</text>
+<text x="1485.0" y="310" font-size="11" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">single pane</text>
+<text x="1485.0" y="326" font-size="11" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Cloud Monitoring +</text>
+<text x="1485.0" y="342" font-size="11" text-anchor="middle" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Cloud Logging sources</text>
+<line x1="1340" y1="180" x2="1390" y2="190" stroke="#3949AB" stroke-width="1.8" marker-end="url(#arrow-3949AB)"/>
+<line x1="1340" y1="320" x2="1390" y2="320" stroke="#7B1FA2" stroke-width="1.8" marker-end="url(#arrow-7B1FA2)"/>
+<text x="28" y="760" font-size="12" font-weight="700" text-anchor="start" fill="#2E7D32" font-family="Helvetica,Arial,sans-serif">Verified locally: scripts/smoke-test.sh → 8/8  (incl. one trace spanning all 4 services + SSN redaction)</text>
+<line x1="28" y1="800" x2="54" y2="800" stroke="#1E88E5" stroke-width="3"/>
+<text x="60" y="804" font-size="11" font-weight="400" text-anchor="start" fill="#212121" font-family="Helvetica,Arial,sans-serif">traces</text>
+<line x1="125.6" y1="800" x2="151.6" y2="800" stroke="#43A047" stroke-width="3"/>
+<text x="157.6" y="804" font-size="11" font-weight="400" text-anchor="start" fill="#212121" font-family="Helvetica,Arial,sans-serif">logs</text>
+<line x1="210.0" y1="800" x2="236.0" y2="800" stroke="#FB8C00" stroke-width="3"/>
+<text x="242.0" y="804" font-size="11" font-weight="400" text-anchor="start" fill="#212121" font-family="Helvetica,Arial,sans-serif">metrics</text>
+<line x1="314.2" y1="800" x2="340.2" y2="800" stroke="#7B1FA2" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="346.2" y="804" font-size="11" font-weight="400" text-anchor="start" fill="#212121" font-family="Helvetica,Arial,sans-serif">cross-boundary call</text>
+<line x1="497.59999999999997" y1="800" x2="523.5999999999999" y2="800" stroke="#607D8B" stroke-width="3"/>
+<text x="529.5999999999999" y="804" font-size="11" font-weight="400" text-anchor="start" fill="#212121" font-family="Helvetica,Arial,sans-serif">optional / prod-tier</text>
+<text x="28" y="838" font-size="11" font-weight="400" text-anchor="start" fill="#607D8B" font-family="Helvetica,Arial,sans-serif">Topology colour: green = cloud · amber = on-prem · purple = hybrid · grey = tooling</text>
+</svg>

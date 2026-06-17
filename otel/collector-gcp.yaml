@@ -1,0 +1,64 @@
+# OTel Collector — GOOGLE CLOUD config.
+# Exports all three signals to your GCP project:
+#   traces  -> Cloud Trace
+#   metrics -> Cloud Monitoring
+#   logs    -> Cloud Logging   (log name: "obs-pilot")
+#
+# Auth: uses Application Default Credentials. Run once:
+#   gcloud auth application-default login
+# Project comes from the GOOGLE_CLOUD_PROJECT env var (set by run-collector.sh).
+#
+#   ./scripts/run-collector.sh gcp
+#
+# This is the EXACT shape of the production architecture (apps -> OTel -> GCP backends).
+# The only difference at production scale is the network boundary (Interconnect) between the
+# on-prem agents and the regional gateway collectors — the config is the same idea.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  batch:
+    timeout: 5s
+
+  # DLP / redaction demo — scrub SSNs before anything reaches Google Cloud.
+  transform/redact:
+    error_mode: ignore
+    trace_statements:
+      - replace_pattern(span.attributes["customer.ssn"], "\\d{3}-\\d{2}-\\d{4}", "[REDACTED-SSN]")
+    log_statements:
+      - replace_pattern(log.body, "\\d{3}-\\d{2}-\\d{4}", "[REDACTED-SSN]")
+
+exporters:
+  googlecloud:
+    project: ${env:GOOGLE_CLOUD_PROJECT}
+    log:
+      default_log_name: obs-pilot
+
+  # --- ALTERNATIVE metrics path: Managed Service for Prometheus (PromQL/Grafana-native) ---
+  # To send metrics to GMP instead of Cloud Monitoring, uncomment this exporter and swap it
+  # into the metrics pipeline below. (This is the "keep PromQL + Grafana" option.)
+  # googlemanagedprometheus:
+  #   project: ${env:GOOGLE_CLOUD_PROJECT}
+
+  debug:
+    verbosity: normal     # light heartbeat in the collector terminal
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/redact, batch]
+      exporters: [googlecloud, debug]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [googlecloud, debug]
+    logs:
+      receivers: [otlp]
+      processors: [transform/redact, batch]
+      exporters: [googlecloud, debug]
